@@ -1,0 +1,293 @@
+{
+  "metadata": {
+    "version": "V-08",
+    "source": "CDA Transit Map Islamabad",
+    "last_updated": "2026-02-15",
+    "total_stops": 47,
+    "total_routes": 24
+  },
+  "stops": {
+    "PIMS_Hospital": {
+      "name": "PIMS Hospital",
+      "latitude": 33.70283,
+      "longitude": 73.05329,
+      "type": "hospital",
+      "description": "Pakistan Institute of Medical Sciences - Major transit hub",
+      "routes": ["FR-03A", "FR-04", "FR-06", "FR-07", "FR-08A", "FR-08C", "FRB-01", "FRG-1", "ST-01", "ST-02", "METRO-ORANGE", "METRO-RED"]
+    },
+    "Faisal_Mosque": {
+      "name": "Faisal Mosque",
+      "latitude": 33.729712,
+      "longitude": 73.037147,
+      "type": "landmark",
+      "description": "National Mosque of Pakistan",
+      "routes": ["FR-03A"]
+    },
+    "Zero_Point": {
+      "name": "Zero Point",
+      "latitude": 33.693,
+      "longitude": 73.064,
+      "type": "interchange",
+      "description": "Major traffic intersection",
+      "routes": ["FR-08A"]
+    },
+    "Faizabad": {
+      "name": "Faizabad",
+      "latitude": 33.671,
+      "longitude": 73.066,
+      "type": "metro_station",
+      "description": "Faizabad Interchange - Metro station",
+      "routes": ["FR-08C", "FRG-1", "METRO-RED"]
+    },
+    "Golra_Morh": {
+      "name": "Golra Morh Metro Station",
+      "latitude": 33.608,
+      "longitude": 72.969,
+      "type": "metro_station",
+      "description": "Major metro interchange",
+      "routes": ["FR-05", "FR-09", "FR-10", "FR-11", "FR-13"]
+    },
+    "Khanna_Pul": {
+      "name": "Khanna Pul",
+      "latitude": 33.615,
+      "longitude": 73.083,
+      "type": "interchange",
+      "description": "Khanna Pul Interchange",
+      "routes": ["FR-01", "FR-08B", "FR-09", "FR-15"]
+    },
+    "Barakahu": {
+      "name": "Barakahu",
+      "latitude": 33.738,
+      "longitude": 73.182,
+      "type": "town",
+      "description": "Barakahu town",
+      "routes": ["FR-14", "FR-14A", "FRG-1"]
+    },
+    "Bari_Imam": {
+      "name": "Bari Imam",
+      "latitude": 33.726,
+      "longitude": 73.071,
+      "type": "landmark",
+      "description": "Bari Imam shrine area",
+      "routes": ["FR-04", "FR-04A"]
+    },
+    "Quaid_e_Azam_University": {
+      "name": "Quaid-e-Azam University",
+      "latitude": 33.748,
+      "longitude": 73.055,
+      "type": "university",
+      "description": "QAU - Major university",
+      "routes": ["FR-04A"]
+    },
+    "Saidpur_Village": {
+      "name": "Saidpur Village",
+      "latitude": 33.738,
+      "longitude": 73.096,
+      "type": "tourist",
+      "description": "Historic village and tourist spot",
+      "routes": ["FR-03A"]
+    },
+    "Daman_e_Koh": {
+      "name": "Daman-e-Koh",
+      "latitude": 33.739,
+      "longitude": 73.090,
+      "type": "viewpoint",
+      "description": "Viewpoint in Margalla Hills",
+      "routes": ["ST-01"]
+    },
+    "Shakarparian": {
+      "name": "Shakarparian Park",
+      "latitude": 33.694,
+      "longitude": 73.084,
+      "type": "park",
+      "description": "National monument and park",
+      "routes": ["ST-02"]
+    },
+    "NUST": {
+      "name": "NUST University",
+      "latitude": 33.641,
+      "longitude": 73.016,
+      "type": "university",
+      "description": "National University of Sciences and Technology",
+      "routes": ["FR-01", "FR-07"]
+    },
+    "Police_Foundation": {
+      "name": "Police Foundation",
+      "latitude": 33.621,
+      "longitude": 73.016,
+      "type": "residential",
+      "description": "Police Foundation residential area",
+      "routes": ["FR-07"]
+    },
+    "Taxila": {
+      "name": "Taxila",
+      "latitude": 33.748,
+      "longitude": 72.830,
+      "type": "city",
+      "description": "Historic city of Taxila",
+      "routes": ["FR-05", "FR-10", "FR-12"]
+    },
+    "Nilore": {
+      "name": "Nilore",
+      "latitude": 33.648,
+      "longitude": 73.249,
+      "type": "village",
+      "description": "Nilore village",
+      "routes": ["FR-08B"]
+    },
+    "Pak_Secretariat": {
+      "name": "Pakistan Secretariat",
+      "latitude": 33.726,
+      "longitude": 73.084,
+      "type": "government",
+      "description": "Government secretariat",
+      "routes": ["METRO-RED", "METRO-ORANGE"]
+    },
+    "Islamabad_Airport": {
+      "name": "Islamabad International Airport",
+      "latitude": 33.549,
+      "longitude": 72.826,
+      "type": "airport",
+      "description": "New Islamabad Airport",
+      "routes": ["METRO-ORANGE"]
+    }
+  },
+  "routes": [
+    {
+      "id": "FR-01",
+      "name": "NUST Metro Station to Khanna Pul",
+      "operator": "CDA",
+      "frequency_minutes": 60,
+      "stops": ["Khanna Pul", "Sohan", "I-8", "I-9", "I-10", "I-11", "NUST"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-03A",
+      "name": "PIMS to Saidpur Village",
+      "operator": "CDA",
+      "frequency_minutes": 20,
+      "stops": ["PIMS", "F-8 Markaz", "Hill Road", "Park Road", "Trail 3", "Trail 5", "Saidpur Village"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-04",
+      "name": "PIMS to Bari Imam",
+      "operator": "CDA",
+      "frequency_minutes": 10,
+      "stops": ["PIMS", "G-6", "G-7", "Bari Imam"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-04A",
+      "name": "Bari Imam to Quaid e Azam University",
+      "operator": "CDA",
+      "frequency_minutes": 30,
+      "stops": ["Bari Imam", "Quaid e Azam Colony", "Quaid e Azam University"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-05",
+      "name": "Golara Morh to Taxila",
+      "operator": "CDA",
+      "frequency_minutes": 5,
+      "stops": ["Golara Morh", "Margalla Road", "GT Road", "Taxila"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-06",
+      "name": "PIMS to Golra Sharif",
+      "operator": "CDA",
+      "frequency_minutes": 60,
+      "stops": ["PIMS", "G-9", "F-10", "F-11", "E-11", "Golra Sharif"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-07",
+      "name": "PIMS to Police Foundation",
+      "operator": "CDA",
+      "frequency_minutes": 10,
+      "stops": ["PIMS", "G-8", "G-9", "G-10", "G-11", "NUST", "Police Foundation"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-08A",
+      "name": "PIMS to Capt. Naeem Tufail Shaheed Chowk Via Abpara",
+      "operator": "CDA",
+      "frequency_minutes": 20,
+      "stops": ["PIMS", "Abpara", "Zero Point", "Park Road", "Capt. Naeem T. Shaheed Chowk"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-08C",
+      "name": "PIMS to Capt. Naeem Tufail Shaheed Chowk Via Faizabad",
+      "operator": "CDA",
+      "frequency_minutes": 20,
+      "stops": ["PIMS", "Faizabad", "Islamabad Highway", "Capt. Naeem T. Shaheed Chowk"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "FR-08B",
+      "name": "Khanna Pul to Nilore",
+      "operator": "CDA",
+      "frequency_minutes": 30,
+      "stops": ["Khanna Pul", "Thanda Pani", "Nilore"],
+      "distance_km": null,
+      "type": "feeder"
+    },
+    {
+      "id": "ST-01",
+      "name": "PIMS to Daman e Koh",
+      "operator": "CDA",
+      "frequency_minutes": 60,
+      "stops": ["PIMS", "Hill Road", "Trail 5", "Daman e Koh"],
+      "special_service": "Weekend Only (Saturday & Sunday)",
+      "type": "special"
+    },
+    {
+      "id": "ST-02",
+      "name": "PIMS to Shakarparian",
+      "operator": "CDA",
+      "frequency_minutes": 60,
+      "stops": ["PIMS", "Shakarparian", "Capt. Naeem T. Shaheed Chowk"],
+      "special_service": "Weekend Only (Saturday & Sunday)",
+      "type": "special"
+    },
+    {
+      "id": "METRO-RED",
+      "name": "Red Line Metrobus",
+      "operator": "PMTA",
+      "frequency_minutes": 7,
+      "stops": ["Saddar", "Committee Chowk", "Liaquat Bagh", "Faizabad", "Pak Secretariat"],
+      "distance_km": 22.5,
+      "type": "metro"
+    },
+    {
+      "id": "METRO-ORANGE",
+      "name": "Orange Line Metrobus",
+      "operator": "CDA/CMTA",
+      "frequency_minutes": 7,
+      "stops": ["PIMS", "Katchery", "Pak Secretariat", "Golra Morh", "N5", "Airport"],
+      "distance_km": 25.6,
+      "type": "metro"
+    }
+  ],
+  "service_hours": {
+    "weekday": "06:00 - 22:00",
+    "weekend": "06:00 - 22:00",
+    "special_routes": "Varies by route"
+  },
+  "contact": {
+    "phone": "051-9252573",
+    "website": "https://www.cda.gov.pk",
+    "email": "contactus@cda.gov.pk"
+  }
+}

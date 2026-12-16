@@ -1,0 +1,14 @@
+{
+  "id": "ISB-FR-99",
+  "name": "Your Route Name",
+  "stops": [
+    {
+      "name": "First Stop",
+      "location": {"lat": 33.000, "lng": 73.000}
+    },
+    {
+      "name": "Second Stop",
+      "location": {"lat": 33.100, "lng": 73.100}
+    }
+  ]
+}

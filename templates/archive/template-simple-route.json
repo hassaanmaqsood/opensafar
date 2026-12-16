@@ -1,0 +1,10 @@
+{
+  "id": "ISB-FR-99",
+  "name": "Your Route Name Here",
+  "stops": [
+    "First Stop Name",
+    "Second Stop Name",
+    "Third Stop Name",
+    "Final Stop Name"
+  ]
+}

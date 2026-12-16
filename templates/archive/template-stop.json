@@ -1,0 +1,81 @@
+{
+  "stop_id": "",
+  "stop_code": "",
+  "stop_name": "",
+  "stop_name_urdu": "",
+  "stop_name_alternate": [],
+  "city": "",
+  "type": "",
+  
+  "location": {
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "altitude_meters": 0,
+    "accuracy_meters": 0,
+    "location_type": "platform"
+  },
+  
+  "address": {
+    "street": "",
+    "sector": "",
+    "area": "",
+    "city": "",
+    "province": "",
+    "postal_code": "",
+    "country": "Pakistan"
+  },
+  
+  "parent_station": "",
+  "platforms": [],
+  
+  "amenities": {
+    "shelter": false,
+    "seating": false,
+    "lighting": false,
+    "cctv": false,
+    "real_time_display": false,
+    "ticket_machine": false,
+    "restrooms": false,
+    "parking": {
+      "car_spaces": 0,
+      "motorcycle_spaces": 0,
+      "bicycle_parking": false
+    },
+    "retail": []
+  },
+  
+  "accessibility": {
+    "wheelchair_accessible": false,
+    "tactile_paving": false,
+    "elevator": false,
+    "escalator": false,
+    "ramp": false,
+    "audio_announcements": false,
+    "braille_signage": false,
+    "assistance_available": false
+  },
+  
+  "nearby_landmarks": [],
+  
+  "transfers": [],
+  
+  "routes": [],
+  
+  "schedule": {
+    "first_arrival": "00:00",
+    "last_departure": "00:00",
+    "specific_times": []
+  },
+  
+  "metadata": {
+    "added_by": "",
+    "added_date": "",
+    "last_updated": "",
+    "verified": false,
+    "verification_date": "",
+    "photos": [],
+    "street_view_url": "",
+    "notes": "",
+    "version": "2.0"
+  }
+}

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamabad Transit Map - CDA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 2px solid #e0e0e0;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+
+        .route-planner {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .route-planner h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin-top: 10px;
+        }
+
+        .map-area {
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+
+        .route-list {
+            margin-top: 20px;
+        }
+
+        .route-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .route-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .route-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .route-info {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .frequency {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1em;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .result-card h2 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .route-step {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .route-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .legend h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .stops-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .stop-item {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .stop-item:hover {
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 2px solid #e0e0e0;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #1976d2;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            color: #e65100;
+            border-left: 4px solid #f57c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚌 Islamabad Transit Map</h1>
+            <p>Capital Development Authority (CDA) - Navigate Islamabad's Public Transport</p>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="route-planner">
+                    <h2>🗺️ Plan Your Journey</h2>
+                    <div class="input-group">
+                        <label>📍 From:</label>
+                        <input type="text" id="fromStop" placeholder="Enter starting location..." list="stops-from">
+                        <datalist id="stops-from"></datalist>
+                    </div>
+                    <div class="input-group">
+                        <label>🎯 To:</label>
+                        <input type="text" id="toStop" placeholder="Enter destination..." list="stops-to">
+                        <datalist id="stops-to"></datalist>
+                    </div>
+                    <button class="btn" onclick="findRoute()">Find Route</button>
+                    <button class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search routes or stops..." oninput="searchRoutes()">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="legend">
+                    <h3>📋 Legend</h3>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #667eea;"></div>
+                        <span>Main Routes (FR)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f093fb;"></div>
+                        <span>Special Trips (ST)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #2ecc71;"></div>
+                        <span>Metrobus Lines</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-area">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('routes')">All Routes</button>
+                    <button class="tab" onclick="switchTab('popular')">Popular Stops</button>
+                    <button class="tab" onclick="switchTab('coordinates')">GPS Coordinates</button>
+                    <button class="tab" onclick="switchTab('about')">About</button>
+                </div>
+
+                <div id="routes-content" class="tab-content active">
+                    <div id="routeResults"></div>
+                    <div id="allRoutes"></div>
+                </div>
+
+                <div id="popular-content" class="tab-content">
+                    <h2 style="color: #1e3c72; margin-bottom: 20px;">🌟 Popular Stops & Landmarks</h2>
+                    <div class="stops-list" id="popularStops"></div>
+                </div>
+
+                <div id="coordinates-content" class="tab-content">
+                    <h2 style="color: #1e3c72; margin-bottom: 20px;">📍 GPS Coordinates Database</h2>
+                    <div class="alert alert-info" style="margin-bottom: 20px;">
+                        <p>Click on any location to view it on Google Maps. Copy coordinates to use in navigation apps.</p>
+                    </div>
+                    <div id="coordinatesList" style="max-height: 600px; overflow-y: auto;"></div>
+                </div>
+
+                <div id="about-content" class="tab-content">
+                    <div class="alert alert-info">
+                        <h3 style="margin-bottom: 10px;">About This App</h3>
+                        <p>This interactive transit map helps you navigate Islamabad's public transport system. Features include:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Route planning between any two stops</li>
+                            <li>Real-time search for routes and stops</li>
+                            <li>Service frequency information</li>
+                            <li>Complete route details for all CDA transit services</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+                        <h3 style="color: #1e3c72; margin-bottom: 15px;">Service Information</h3>
+                        <p><strong>Operating Hours:</strong> Please check with CDA for current operating hours</p>
+                        <p style="margin-top: 10px;"><strong>Contact:</strong> 051-9252573</p>
+                        <p style="margin-top: 10px;"><strong>Website:</strong> <a href="https://www.cda.gov.pk" target="_blank">www.cda.gov.pk</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GPS coordinates for major stops
+        const stopCoordinates = {
+            'PIMS': { lat: 33.70283, lng: 73.05329, name: 'PIMS Hospital' },
+            'PIMS Hospital': { lat: 33.70283, lng: 73.05329, name: 'PIMS Hospital' },
+            'Faisal Masjid': { lat: 33.729712, lng: 73.037147, name: 'Faisal Mosque' },
+            'Faisal Mosque': { lat: 33.729712, lng: 73.037147, name: 'Faisal Mosque' },
+            'Zero Point': { lat: 33.693, lng: 73.064, name: 'Zero Point' },
+            'Faizabad': { lat: 33.671, lng: 73.066, name: 'Faizabad Interchange' },
+            'Golra Morh': { lat: 33.608, lng: 72.969, name: 'Golra Morh Metro Station' },
+            'Golra Morh Metro Station': { lat: 33.608, lng: 72.969, name: 'Golra Morh Metro Station' },
+            'Khanna Pul': { lat: 33.615, lng: 73.083, name: 'Khanna Pul Interchange' },
+            'Barakahu': { lat: 33.738, lng: 73.182, name: 'Barakahu' },
+            'Bari Imam': { lat: 33.726, lng: 73.071, name: 'Bari Imam' },
+            'Quaid e Azam University': { lat: 33.748, lng: 73.055, name: 'Quaid-e-Azam University' },
+            'QA University': { lat: 33.748, lng: 73.055, name: 'Quaid-e-Azam University' },
+            'Saidpur Village': { lat: 33.738, lng: 73.096, name: 'Saidpur Village' },
+            'Daman e Koh': { lat: 33.739, lng: 73.090, name: 'Daman-e-Koh' },
+            'Shakarparian': { lat: 33.694, lng: 73.084, name: 'Shakarparian Park' },
+            'F-8 Markaz': { lat: 33.714, lng: 73.054, name: 'F-8 Markaz' },
+            'G-6': { lat: 33.709, lng: 73.069, name: 'G-6 Sector' },
+            'G-7': { lat: 33.706, lng: 73.055, name: 'G-7 Sector' },
+            'G-8': { lat: 33.697, lng: 73.043, name: 'G-8 Sector' },
+            'G-9': { lat: 33.682, lng: 73.040, name: 'G-9 Sector' },
+            'G-10': { lat: 33.669, lng: 73.028, name: 'G-10 Sector' },
+            'G-11': { lat: 33.657, lng: 73.025, name: 'G-11 Sector' },
+            'F-10': { lat: 33.705, lng: 73.023, name: 'F-10 Sector' },
+            'F-11': { lat: 33.692, lng: 73.010, name: 'F-11 Sector' },
+            'E-11': { lat: 33.688, lng: 72.985, name: 'E-11 Sector' },
+            'I-8': { lat: 33.662, lng: 73.065, name: 'I-8 Sector' },
+            'I-9': { lat: 33.656, lng: 73.044, name: 'I-9 Sector' },
+            'I-10': { lat: 33.642, lng: 73.044, name: 'I-10 Sector' },
+            'I-11': { lat: 33.628, lng: 73.033, name: 'I-11 Sector' },
+            'I-16': { lat: 33.564, lng: 73.007, name: 'I-16 Sector' },
+            'NUST': { lat: 33.641, lng: 73.016, name: 'NUST University' },
+            'Police Foundation': { lat: 33.621, lng: 73.016, name: 'Police Foundation' },
+            'Abpara': { lat: 33.719, lng: 73.076, name: 'Abpara Market' },
+            'Saddar': { lat: 33.596, lng: 73.055, name: 'Saddar, Rawalpindi' },
+            'Taxila': { lat: 33.748, lng: 72.830, name: 'Taxila' },
+            'Hassan Abdal': { lat: 33.818, lng: 72.688, name: 'Hassan Abdal' },
+            'Nilore': { lat: 33.648, lng: 73.249, name: 'Nilore' },
+            'Sohan': { lat: 33.620, lng: 73.096, name: 'Sohan' },
+            'Islamabad Airport': { lat: 33.549, lng: 72.826, name: 'Islamabad International Airport' },
+            'Margalla Town': { lat: 33.730, lng: 73.131, name: 'Margalla Town' },
+            'Rawal Dam': { lat: 33.701, lng: 73.135, name: 'Rawal Dam' },
+            'Pak Secretariat': { lat: 33.726, lng: 73.084, name: 'Pakistan Secretariat' },
+            'Secretariat': { lat: 33.726, lng: 73.084, name: 'Pakistan Secretariat' },
+            'Capt. Naeem T. Shaheed Chowk': { lat: 33.695, lng: 73.155, name: 'Captain Naeem Tufail Shaheed Chowk' },
+            'Mandi Morh': { lat: 33.590, lng: 73.058, name: 'Mandi Morh' },
+            'Satra Meel': { lat: 33.772, lng: 73.210, name: 'Satra Meel (17 Mile)' },
+            'T-Chowk': { lat: 33.579, lng: 73.062, name: 'T-Chowk' },
+            'Gulberg': { lat: 33.635, lng: 73.092, name: 'Gulberg' },
+            'Fateh Jang': { lat: 33.580, lng: 72.654, name: 'Fateh Jang' },
+            'Golra Sharif': { lat: 33.643, lng: 72.970, name: 'Golra Sharif' }
+        };
+
+        const transitData = {
+            routes: [
+                {
+                    id: 'FR-01',
+                    name: 'NUST Metro Station to Khanna Pul',
+                    from: 'Khanna Pul',
+                    to: 'NUST Metro Station',
+                    frequency: '1 Hour',
+                    stops: ['Khanna Pul', 'Sohan', 'I-8', 'I-9', 'I-10', 'I-11', 'NUST']
+                },
+                {
+                    id: 'FR-03A',
+                    name: 'PIMS to Saidpur Village',
+                    from: 'PIMS',
+                    to: 'Saidpur Village',
+                    frequency: '20 Minutes',
+                    stops: ['PIMS', 'F-8 Markaz', 'Hill Road', 'Park Road', 'Trail 3', 'Trail 5', 'Saidpur Village']
+                },
+                {
+                    id: 'FR-04',
+                    name: 'PIMS to Bari Imam',
+                    from: 'PIMS',
+                    to: 'Bari Imam',
+                    frequency: '10 Minutes',
+                    stops: ['PIMS', 'G-6', 'G-7', 'Bari Imam']
+                },
+                {
+                    id: 'FR-04A',
+                    name: 'Bari Imam to Quaid e Azam University',
+                    from: 'Bari Imam',
+                    to: 'QA University',
+                    frequency: '30 Minutes',
+                    stops: ['Bari Imam', 'Quaid e Azam Colony', 'Quaid e Azam University']
+                },
+                {
+                    id: 'FR-05',
+                    name: 'Golara Morh to Taxila',
+                    from: 'Golara Morh',
+                    to: 'Taxila',
+                    frequency: '5 Minutes',
+                    stops: ['Golara Morh', 'Margalla Road', 'GT Road', 'Taxila']
+                },
+                {
+                    id: 'FR-06',
+                    name: 'PIMS to Golra Sharif',
+                    from: 'PIMS',
+                    to: 'Golra Sharif',
+                    frequency: '1 Hour',
+                    stops: ['PIMS', 'G-9', 'F-10', 'F-11', 'E-11', 'Golra Sharif']
+                },
+                {
+                    id: 'FR-07',
+                    name: 'PIMS to Police Foundation',
+                    from: 'PIMS',
+                    to: 'Police Foundation',
+                    frequency: '10 Minutes',
+                    stops: ['PIMS', 'G-8', 'G-9', 'G-10', 'G-11', 'NUST', 'Police Foundation']
+                },
+                {
+                    id: 'FR-08A',
+                    name: 'PIMS to Capt. Naeem Tufail Shaheed Chowk Via Abpara',
+                    from: 'PIMS',
+                    to: 'Capt. Naeem T. Shaheed Chowk',
+                    frequency: '20 Minutes',
+                    stops: ['PIMS', 'Abpara', 'Zero Point', 'Park Road', 'Capt. Naeem T. Shaheed Chowk']
+                },
+                {
+                    id: 'FR-08C',
+                    name: 'PIMS to Capt. Naeem Tufail Shaheed Chowk Via Faizabad',
+                    from: 'PIMS',
+                    to: 'Capt. Naeem T. Shaheed Chowk',
+                    frequency: '20 Minutes',
+                    stops: ['PIMS', 'Faizabad', 'Islamabad Highway', 'Capt. Naeem T. Shaheed Chowk']
+                },
+                {
+                    id: 'FR-08B',
+                    name: 'Khanna Pul to Nilore',
+                    from: 'Khanna Pul',
+                    to: 'Nilore',
+                    frequency: '30 Minutes',
+                    stops: ['Khanna Pul', 'Thanda Pani', 'Nilore']
+                },
+                {
+                    id: 'FR-09',
+                    name: 'Khanna Pul to Golra Morh',
+                    from: 'Khanna Pul',
+                    to: 'Golra Morh Metro Station',
+                    frequency: '15 Minutes',
+                    stops: ['Khanna Pul', 'IJP Road', 'Golra Morh']
+                },
+                {
+                    id: 'FR-10',
+                    name: 'Golra Morh to Taxila',
+                    from: 'Golra Morh Metro Station',
+                    to: 'Taxila',
+                    frequency: '1 Hour',
+                    stops: ['Golra Morh', 'N5', 'Taxila']
+                },
+                {
+                    id: 'FR-11',
+                    name: 'Golra Morh to I-16',
+                    from: 'Golra Morh Metro Station',
+                    to: 'I-16',
+                    frequency: '1 Hour',
+                    stops: ['Golra Morh', 'I-10', 'I-11', 'I-16']
+                },
+                {
+                    id: 'FR-12',
+                    name: 'Taxila to Hassan Abdal',
+                    from: 'Taxila',
+                    to: 'Hassan Abdal',
+                    frequency: '1 Hour',
+                    stops: ['Taxila', 'Wah Cantt', 'Hassan Abdal']
+                },
+                {
+                    id: 'FR-13',
+                    name: 'Golra Morh to Fateh Jang',
+                    from: 'Golra Morh Metro Station',
+                    to: 'Fateh Jang',
+                    frequency: '1 Hour',
+                    stops: ['Golra Morh', 'Sangjani', 'Fateh Jang']
+                },
+                {
+                    id: 'FR-14',
+                    name: 'Barakahu to Mandi Morh',
+                    from: 'Barakahu',
+                    to: 'Mandi Morh',
+                    frequency: '15 Minutes',
+                    stops: ['Barakahu', 'Murree Road', 'IJP Road', 'Mandi Morh']
+                },
+                {
+                    id: 'FR-14A',
+                    name: 'Barakahu to Satra Meel',
+                    from: 'Barakahu',
+                    to: 'Satra Meel',
+                    frequency: '15 Minutes',
+                    stops: ['Barakahu', 'Phulgran', 'Dhok Badam', 'Punjab College', 'Satra Meel']
+                },
+                {
+                    id: 'FR-15',
+                    name: 'Khanna Pul to T-Chowk',
+                    from: 'Khanna Pul',
+                    to: 'T-Chowk',
+                    frequency: '30 Minutes',
+                    stops: ['Khanna Pul', 'Islamabad Highway', 'PWD', 'T-Chowk']
+                },
+                {
+                    id: 'FRB-01',
+                    name: 'PIMS to Gulberg',
+                    from: 'PIMS',
+                    to: 'Gulberg',
+                    frequency: '5 Minutes',
+                    stops: ['PIMS', 'Gulberg']
+                },
+                {
+                    id: 'FRG-1',
+                    name: 'PIMS to Barakahu',
+                    from: 'PIMS',
+                    to: 'Barakahu',
+                    frequency: '5 Minutes',
+                    stops: ['PIMS', 'Faizabad', 'Barakahu']
+                },
+                {
+                    id: 'ST-01',
+                    name: 'PIMS to Daman e Koh (Weekend Only)',
+                    from: 'PIMS',
+                    to: 'Daman e Koh',
+                    frequency: '1 Hour',
+                    stops: ['PIMS', 'Hill Road', 'Trail 5', 'Daman e Koh'],
+                    special: true
+                },
+                {
+                    id: 'ST-02',
+                    name: 'PIMS to Shakarparian (Weekend Only)',
+                    from: 'PIMS',
+                    to: 'Capt. Naeem T. Shaheed Chowk',
+                    frequency: '1 Hour',
+                    stops: ['PIMS', 'Shakarparian', 'Capt. Naeem T. Shaheed Chowk'],
+                    special: true
+                },
+                {
+                    id: 'METRO-RED',
+                    name: 'Red Line Metrobus',
+                    from: 'Saddar',
+                    to: 'Faizabad',
+                    frequency: '5-10 Minutes',
+                    stops: ['Saddar', 'Committee Chowk', 'Liaquat Bagh', 'Faizabad'],
+                    metro: true
+                },
+                {
+                    id: 'METRO-ORANGE',
+                    name: 'Orange Line Metrobus',
+                    from: 'PIMS',
+                    to: 'New Islamabad Airport',
+                    frequency: '5-10 Minutes',
+                    stops: ['PIMS', 'Katchery', 'Pak Secretariat', 'IJP Road'],
+                    metro: true
+                }
+            ],
+            popularStops: [
+                { name: 'PIMS Hospital', routes: ['FR-03A', 'FR-04', 'FR-06', 'FR-07', 'FR-08A', 'FR-08C', 'FRB-01', 'FRG-1', 'ST-01', 'ST-02', 'METRO-ORANGE'] },
+                { name: 'Golra Morh', routes: ['FR-05', 'FR-09', 'FR-10', 'FR-11', 'FR-13'] },
+                { name: 'Khanna Pul', routes: ['FR-01', 'FR-08B', 'FR-09', 'FR-15'] },
+                { name: 'Barakahu', routes: ['FR-14', 'FR-14A', 'FRG-1'] },
+                { name: 'Faizabad', routes: ['FR-08C', 'FRG-1', 'METRO-RED'] },
+                { name: 'Taxila', routes: ['FR-05', 'FR-10', 'FR-12'] },
+                { name: 'Zero Point', routes: ['FR-08A'] },
+                { name: 'Saidpur Village', routes: ['FR-03A'] },
+                { name: 'NUST', routes: ['FR-01', 'FR-07'] },
+                { name: 'Police Foundation', routes: ['FR-07'] }
+            ]
+        };
+
+        function initApp() {
+            populateDatalist();
+            displayAllRoutes();
+            displayPopularStops();
+            displayCoordinates();
+        }
+
+        function populateDatalist() {
+            const stopsFrom = document.getElementById('stops-from');
+            const stopsTo = document.getElementById('stops-to');
+            const allStops = new Set();
+
+            transitData.routes.forEach(route => {
+                route.stops.forEach(stop => allStops.add(stop));
+            });
+
+            allStops.forEach(stop => {
+                const optionFrom = document.createElement('option');
+                optionFrom.value = stop;
+                stopsFrom.appendChild(optionFrom);
+
+                const optionTo = document.createElement('option');
+                optionTo.value = stop;
+                stopsTo.appendChild(optionTo);
+            });
+        }
+        
+        function displayCoordinates() {
+            const container = document.getElementById('coordinatesList');
+            
+            // Sort coordinates alphabetically by name
+            const sortedCoords = Object.entries(stopCoordinates)
+                .sort((a, b) => a[1].name.localeCompare(b[1].name))
+                .filter((value, index, self) => 
+                    // Remove duplicates based on name
+                    index === self.findIndex((t) => t[1].name === value[1].name)
+                );
+            
+            sortedCoords.forEach(([key, coords]) => {
+                const coordCard = document.createElement('div');
+                coordCard.style.cssText = `
+                    background: white;
+                    padding: 20px;
+                    border-radius: 12px;
+                    margin-bottom: 15px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                    cursor: pointer;
+                    transition: transform 0.2s, box-shadow 0.2s;
+                `;
+                
+                coordCard.innerHTML = `
+                    <h3 style="color: #1e3c72; margin-bottom: 10px; font-size: 1.2em;">${coords.name}</h3>
+                    <div style="color: #666; margin-bottom: 8px;">
+                        <strong>Latitude:</strong> ${coords.lat}
+                    </div>
+                    <div style="color: #666; margin-bottom: 12px;">
+                        <strong>Longitude:</strong> ${coords.lng}
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="copyCoordinates('${coords.lat}, ${coords.lng}')" 
+                                style="padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                            📋 Copy Coordinates
+                        </button>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lng}" 
+                           target="_blank"
+                           style="padding: 8px 16px; background: #4285f4; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;">
+                            🗺️ View on Map
+                        </a>
+                    </div>
+                `;
+                
+                coordCard.onmouseenter = function() {
+                    this.style.transform = 'translateX(5px)';
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.15)';
+                };
+                
+                coordCard.onmouseleave = function() {
+                    this.style.transform = 'translateX(0)';
+                    this.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                };
+                
+                container.appendChild(coordCard);
+            });
+        }
+        
+        function copyCoordinates(coords) {
+            navigator.clipboard.writeText(coords).then(() => {
+                alert('✅ Coordinates copied to clipboard: ' + coords);
+            }).catch(err => {
+                console.error('Failed to copy coordinates:', err);
+                alert('❌ Failed to copy coordinates. Please copy manually: ' + coords);
+            });
+        }
+
+        function displayAllRoutes(filter = '') {
+            const container = document.getElementById('allRoutes');
+            const filteredRoutes = transitData.routes.filter(route => 
+                route.name.toLowerCase().includes(filter.toLowerCase()) ||
+                route.id.toLowerCase().includes(filter.toLowerCase()) ||
+                route.from.toLowerCase().includes(filter.toLowerCase()) ||
+                route.to.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            container.innerHTML = filteredRoutes.length > 0 
+                ? '<h2 style="color: #1e3c72; margin-bottom: 20px;">📍 All Routes</h2>'
+                : '<p style="text-align: center; color: #999; padding: 40px;">No routes found matching your search.</p>';
+
+            filteredRoutes.forEach(route => {
+                const routeCard = document.createElement('div');
+                routeCard.className = 'route-card';
+                routeCard.innerHTML = `
+                    <h3>${route.id}: ${route.name}</h3>
+                    <div class="route-info">📍 ${route.from} ➜ ${route.to}</div>
+                    <div class="route-info">🚏 ${route.stops.length} stops</div>
+                    <div class="frequency">⏱️ Every ${route.frequency}</div>
+                    ${route.special ? '<div style="margin-top: 8px; color: #f5576c; font-weight: 600;">🌟 Weekend Only</div>' : ''}
+                    ${route.metro ? '<div style="margin-top: 8px; color: #2ecc71; font-weight: 600;">🚇 Metrobus Service</div>' : ''}
+                `;
+                routeCard.onclick = () => showRouteDetails(route);
+                container.appendChild(routeCard);
+            });
+        }
+
+        function displayPopularStops() {
+            const container = document.getElementById('popularStops');
+            transitData.popularStops.forEach(stop => {
+                const stopItem = document.createElement('div');
+                stopItem.className = 'stop-item';
+                stopItem.innerHTML = `
+                    <strong style="color: #1e3c72;">${stop.name}</strong>
+                    <div style="margin-top: 5px; color: #666; font-size: 0.9em;">
+                        ${stop.routes.length} routes: ${stop.routes.join(', ')}
+                    </div>
+                `;
+                container.appendChild(stopItem);
+            });
+        }
+
+        function searchRoutes() {
+            const searchTerm = document.getElementById('searchInput').value;
+            displayAllRoutes(searchTerm);
+        }
+
+        function findRoute() {
+            const from = document.getElementById('fromStop').value.trim();
+            const to = document.getElementById('toStop').value.trim();
+            const resultsDiv = document.getElementById('routeResults');
+
+            if (!from || !to) {
+                resultsDiv.innerHTML = '<div class="alert alert-warning">⚠️ Please enter both starting location and destination.</div>';
+                return;
+            }
+
+            if (from.toLowerCase() === to.toLowerCase()) {
+                resultsDiv.innerHTML = '<div class="alert alert-warning">⚠️ Starting location and destination cannot be the same.</div>';
+                return;
+            }
+
+            const matchingRoutes = transitData.routes.filter(route => {
+                const fromIndex = route.stops.findIndex(stop => stop.toLowerCase().includes(from.toLowerCase()));
+                const toIndex = route.stops.findIndex(stop => stop.toLowerCase().includes(to.toLowerCase()));
+                return fromIndex !== -1 && toIndex !== -1 && fromIndex < toIndex;
+            });
+
+            if (matchingRoutes.length > 0) {
+                resultsDiv.innerHTML = `
+                    <div class="result-card">
+                        <h2>🎉 Found ${matchingRoutes.length} Route${matchingRoutes.length > 1 ? 's' : ''}</h2>
+                        ${matchingRoutes.map(route => {
+                            const fromCoords = stopCoordinates[from] || stopCoordinates[route.from];
+                            const toCoords = stopCoordinates[to] || stopCoordinates[route.to];
+                            let mapLink = '';
+                            if (fromCoords && toCoords) {
+                                const mapsUrl = `https://www.google.com/maps/dir/${fromCoords.lat},${fromCoords.lng}/${toCoords.lat},${toCoords.lng}`;
+                                mapLink = `<div style="margin-top: 10px;">
+                                    <a href="${mapsUrl}" target="_blank" style="display: inline-block; padding: 8px 16px; background: #4285f4; color: white; text-decoration: none; border-radius: 6px; font-size: 0.9em;">
+                                        🗺️ View on Google Maps
+                                    </a>
+                                </div>`;
+                            }
+                            return `
+                            <div class="route-step">
+                                <strong style="font-size: 1.2em;">${route.id}: ${route.name}</strong>
+                                <div style="margin-top: 10px;">📍 From: ${from}</div>
+                                <div style="margin-top: 5px;">🎯 To: ${to}</div>
+                                <div style="margin-top: 10px;">⏱️ Frequency: Every ${route.frequency}</div>
+                                ${mapLink}
+                                <div style="margin-top: 10px;">🚏 Stops on this route:</div>
+                                <div style="margin-top: 5px; padding-left: 20px;">${route.stops.join(' ➜ ')}</div>
+                            </div>
+                        `}).join('')}
+                    </div>
+                `;
+            } else {
+                // Look for routes that require transfers
+                const transferRoutes = findTransferRoutes(from, to);
+                if (transferRoutes) {
+                    resultsDiv.innerHTML = `
+                        <div class="result-card">
+                            <h2>🔄 Route with Transfer</h2>
+                            <div class="route-step">
+                                <strong>Step 1: Take ${transferRoutes.route1.id}</strong>
+                                <div style="margin-top: 10px;">From ${from} to ${transferRoutes.transferPoint}</div>
+                                <div style="margin-top: 5px;">⏱️ Every ${transferRoutes.route1.frequency}</div>
+                            </div>
+                            <div class="route-step">
+                                <strong>Step 2: Transfer to ${transferRoutes.route2.id}</strong>
+                                <div style="margin-top: 10px;">From ${transferRoutes.transferPoint} to ${to}</div>
+                                <div style="margin-top: 5px;">⏱️ Every ${transferRoutes.route2.frequency}</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultsDiv.innerHTML = `
+                        <div class="alert alert-warning">
+                            ⚠️ No direct route found between "${from}" and "${to}". 
+                            <br><br>Try searching for routes from each location separately or check the All Routes tab for available connections.
+                        </div>
+                    `;
+                }
+            }
+
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function findTransferRoutes(from, to) {
+            for (let route1 of transitData.routes) {
+                const fromIndex1 = route1.stops.findIndex(stop => stop.toLowerCase().includes(from.toLowerCase()));
+                if (fromIndex1 === -1) continue;
+
+                for (let i = fromIndex1 + 1; i < route1.stops.length; i++) {
+                    const potentialTransfer = route1.stops[i];
+                    
+                    for (let route2 of transitData.routes) {
+                        if (route1.id === route2.id) continue;
+                        
+                        const transferIndex = route2.stops.findIndex(stop => 
+                            stop.toLowerCase() === potentialTransfer.toLowerCase()
+                        );
+                        const toIndex = route2.stops.findIndex(stop => 
+                            stop.toLowerCase().includes(to.toLowerCase())
+                        );
+                        
+                        if (transferIndex !== -1 && toIndex !== -1 && transferIndex < toIndex) {
+                            return {
+                                route1: route1,
+                                route2: route2,
+                                transferPoint: potentialTransfer
+                            };
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+        function showRouteDetails(route) {
+            const resultsDiv = document.getElementById('routeResults');
+            
+            // Get coordinates for start and end points
+            const fromCoords = stopCoordinates[route.from] || null;
+            const toCoords = stopCoordinates[route.to] || null;
+            
+            // Build Google Maps URL if coordinates are available
+            let mapLink = '';
+            if (fromCoords && toCoords) {
+                const mapsUrl = `https://www.google.com/maps/dir/${fromCoords.lat},${fromCoords.lng}/${toCoords.lat},${toCoords.lng}`;
+                mapLink = `<div style="margin-top: 15px;">
+                    <a href="${mapsUrl}" target="_blank" style="display: inline-block; padding: 10px 20px; background: #4285f4; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
+                        🗺️ View Route on Google Maps
+                    </a>
+                </div>`;
+            }
+            
+            // Build coordinate info
+            let coordInfo = '<div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 8px;">';
+            if (fromCoords) {
+                coordInfo += `<div><strong>📍 Start:</strong> ${fromCoords.name} (${fromCoords.lat}, ${fromCoords.lng})</div>`;
+            }
+            if (toCoords) {
+                coordInfo += `<div style="margin-top: 5px;"><strong>🎯 End:</strong> ${toCoords.name} (${toCoords.lat}, ${toCoords.lng})</div>`;
+            }
+            coordInfo += '</div>';
+            
+            resultsDiv.innerHTML = `
+                <div class="result-card">
+                    <h2>${route.id}: ${route.name}</h2>
+                    <div class="route-step">
+                        <strong>Route Information</strong>
+                        <div style="margin-top: 10px;">📍 From: ${route.from}</div>
+                        <div style="margin-top: 5px;">🎯 To: ${route.to}</div>
+                        <div style="margin-top: 10px;">⏱️ Service Frequency: Every ${route.frequency}</div>
+                        ${route.special ? '<div style="margin-top: 10px; color: #ffd700;">🌟 Weekend Service Only (Saturday & Sunday)</div>' : ''}
+                        ${route.metro ? '<div style="margin-top: 10px; color: #2ecc71;">🚇 Metrobus Service</div>' : ''}
+                        ${(fromCoords || toCoords) ? coordInfo : ''}
+                        ${mapLink}
+                        <div style="margin-top: 15px;"><strong>All Stops:</strong></div>
+                        <div style="margin-top: 10px; padding-left: 20px;">${route.stops.join(' ➜ ')}</div>
+                    </div>
+                </div>
+            `;
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function clearSearch() {
+            document.getElementById('fromStop').value = '';
+            document.getElementById('toStop').value = '';
+            document.getElementById('routeResults').innerHTML = '';
+            document.getElementById('searchInput').value = '';
+            displayAllRoutes();
+        }
+
+        function switchTab(tabName) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Add active class to selected tab and content
+            event.target.classList.add('active');
+            document.getElementById(`${tabName}-content`).classList.add('active');
+        }
+
+        // Initialize app on page load
+        window.onload = initApp;
+    </script>
+</body>
+</html>

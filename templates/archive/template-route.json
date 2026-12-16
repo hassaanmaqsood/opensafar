@@ -1,0 +1,107 @@
+{
+  "route_id": "",
+  "route_short_name": "",
+  "route_long_name": "",
+  "route_name_urdu": "",
+  "city": "",
+  "operator": "",
+  "type": "",
+  "status": "active",
+  
+  "frequency": {
+    "weekday_minutes": 0,
+    "weekend_minutes": 0,
+    "peak_minutes": 0,
+    "off_peak_minutes": 0
+  },
+  
+  "service_hours": {
+    "start": "00:00",
+    "end": "00:00",
+    "days": [],
+    "exceptions": []
+  },
+  
+  "stops": [
+    {
+      "stop_id": "",
+      "sequence": 1,
+      "arrival_offset_minutes": 0,
+      "departure_offset_minutes": 0,
+      "on_demand": false,
+      "boarding_type": "regular",
+      "wheelchair_boarding": false
+    }
+  ],
+  
+  "direction": {
+    "forward": {
+      "direction_name": "",
+      "headsign": "",
+      "polyline": "",
+      "waypoints": []
+    },
+    "backward": {
+      "direction_name": "",
+      "headsign": "",
+      "polyline": "",
+      "waypoints": []
+    },
+    "circular": false
+  },
+  
+  "fare": {
+    "currency": "PKR",
+    "base_fare": 0,
+    "distance_based": false,
+    "zones": [],
+    "passes": [],
+    "discounts": []
+  },
+  
+  "vehicles": [
+    {
+      "type": "",
+      "capacity": {
+        "total": 0,
+        "seated": 0,
+        "wheelchair_spaces": 0
+      },
+      "features": {
+        "ac": false,
+        "wifi": false,
+        "usb_charging": false,
+        "bicycle_rack": false,
+        "low_floor": false
+      },
+      "accessibility": {
+        "wheelchair_accessible": false,
+        "audio_announcements": false,
+        "visual_announcements": false,
+        "braille_signage": false
+      },
+      "fleet_size": 0,
+      "average_age_years": 0
+    }
+  ],
+  
+  "realtime": {
+    "gtfs_rt_url": "",
+    "api_endpoint": "",
+    "tracking_available": false,
+    "crowding_available": false
+  },
+  
+  "metadata": {
+    "added_by": "",
+    "added_date": "",
+    "last_updated": "",
+    "verified": false,
+    "verification_date": "",
+    "source": "",
+    "source_url": "",
+    "notes": "",
+    "photos": [],
+    "version": "2.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ISB-FR-99",
+  "name": "Your Route Name Here",
+  "city": "islamabad",
+  "operator": "CDA",
+  
+  "frequency": "Every 20 minutes",
+  "hours": "6:00 AM - 10:00 PM",
+  "fare": "Rs. 20",
+  
+  "stops": [
+    {
+      "name": "First Stop",
+      "lat": 33.000,
+      "lng": 73.000,
+      "time": "0 min"
+    },
+    {
+      "name": "Second Stop",
+      "lat": 33.000,
+      "lng": 73.000,
+      "time": "5 min"
+    },
+    {
+      "name": "Final Stop",
+      "lat": 33.000,
+      "lng": 73.000,
+      "time": "15 min"
+    }
+  ]
+}

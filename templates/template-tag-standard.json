@@ -1,0 +1,46 @@
+{
+  "id": "ISB-FR-99",
+  "name": "Your Route Name",
+  
+  "tags": {
+    "city": "islamabad",
+    "operator": "cda",
+    "type": "bus",
+    
+    "service": {
+      "frequency": "20 minutes",
+      "hours": "6am-10pm",
+      "fare": "pkr-20"
+    },
+    
+    "features": ["ac", "wifi"],
+    "accessibility": ["wheelchair"]
+  },
+  
+  "stops": [
+    {
+      "name": "First Stop",
+      "location": {
+        "lat": 33.000,
+        "lng": 73.000
+      },
+      "sequence": 1,
+      "time": "0 min",
+      "tags": {
+        "amenities": ["shelter", "seating"]
+      }
+    },
+    {
+      "name": "Last Stop",
+      "location": {
+        "lat": 33.100,
+        "lng": 73.100
+      },
+      "sequence": 2,
+      "time": "15 min",
+      "tags": {
+        "amenities": ["shelter", "seating", "restrooms"]
+      }
+    }
+  ]
+}
